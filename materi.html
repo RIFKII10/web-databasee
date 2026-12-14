@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pembelajaran</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Pembelajaran Basis Data</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-label="Buka menu">☰</button>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a class="active" href="materi.html">Materi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <h1>Rangkuman Materi Semester 1</h1>
+      <p>Berikut penjelasan singkat dari tiga praktikum PHP Native yang sudah dipelajari.</p>
+    </section>
+
+    <section class="material" id="materi-1">
+      <h2>1. PHP Native untuk Login, Register, dan CRUD</h2>
+      <p>Pada praktikum pertama, saya belajar membuat website sederhana menggunakan PHP Native yang terhubung dengan database MySQL.</p>
+      <h3>Materi yang dipelajari:</h3>
+      <ul>
+        <li>Membuat database dan tabel menggunakan phpMyAdmin.</li>
+        <li>Menghubungkan PHP dengan database melalui file <code>config.php</code>.</li>
+        <li>Membuat halaman register dan login.</li>
+        <li>Menggunakan session untuk menyimpan status login.</li>
+        <li>Membuat CRUD data siswa.</li>
+      </ul>
+      <p>CRUD merupakan singkatan dari Create, Read, Update, dan Delete. Fungsinya untuk menambah, menampilkan, mengubah, dan menghapus data.</p>
+    </section>
+
+    <section class="material" id="materi-2">
+      <h2>2. Login Multi User Level</h2>
+      <p>Pada praktikum kedua, sistem login dikembangkan dengan menambahkan level pengguna pada tabel admin. Level yang digunakan adalah admin dan member.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Hak Akses</th></tr></thead>
+          <tbody>
+            <tr><td>Admin</td><td>Dapat menambah, melihat, mengubah, dan menghapus data.</td></tr>
+            <tr><td>Member</td><td>Hanya dapat melihat data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Jadi, tampilan admin dan member hampir sama, tetapi hak aksesnya berbeda.</p>
+    </section>
+
+    <section class="material" id="materi-3">
+      <h2>3. Relasi Antar Table</h2>
+      <p>Pada praktikum ketiga, saya belajar menghubungkan tabel siswa dengan tabel jurusan. Tabel jurusan dibuat untuk menyimpan informasi jurusan.</p>
+      <h3>Contoh tabel yang digunakan:</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tabel</th><th>Beberapa kolom</th></tr></thead>
+          <tbody>
+            <tr><td>jurusan</td><td>id_jurusan, nama_jurusan, nama_kajur, deskripsi_jurusan</td></tr>
+            <tr><td>siswa</td><td>id, nis, nama, kelas, id_jurusan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Kolom <code>id_jurusan</code> pada tabel siswa digunakan untuk menghubungkan data siswa dengan tabel jurusan. Relasi ini menggunakan foreign key.</p>
+      <h3>Contoh query INNER JOIN:</h3>
+      <pre><code>SELECT siswa.*, jurusan.nama_jurusan
+FROM siswa
+INNER JOIN jurusan
+ON siswa.id_jurusan = jurusan.id_jurusan;</code></pre>
+      <p>Dengan INNER JOIN, data siswa dapat ditampilkan bersama nama jurusannya.</p>
+    </section>
+
+    <p class="back-link"><a href="index.html">← Kembali ke Beranda</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Website Tugas Pembelajaran Semester 1</div>
+  </footer>
+</body>
+</html>
